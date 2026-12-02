@@ -4,7 +4,7 @@
 
 ViLocal brings Viessmann ViCare thermostats and climate sensors into Home Assistant through MQTT **without requiring any cloud connectivity or Viessmann API subscriptions**.
 
-It works by passively sniffing ZigBee communication between your ViCare devices and coordinator / Vitoconnect, capturing encrypted traffic and publishing device attributes to your local MQTT broker. With optional thermostat control, you can change radiator setpoints and floor heating output from Home Assistant through Ember Router [ember-router](https://github.com/kristian/ember-router).
+It works by passively sniffing ZigBee communication between your ViCare devices and coordinator / Vitoconnect, capturing encrypted traffic and publishing device attributes to your local MQTT broker. With optional thermostat control, you can change radiator setpoints and floor heating output from Home Assistant.
 
 ### Key Features
 
@@ -127,35 +127,45 @@ Only change advanced options when you have a clear reason:
 - Buffer format: keep default unless integration requires another format
 - Publish unknown devices: enable if you want data from unlisted devices
 - Unwrap layers: packet parsing tuning for special setups
-- Additional Control CLI Arguments passes flags such as `-v` to ember-router when control is enabled. Dedicated adapters reconnect automatically with `-gg` by default. In shared mode, the router waits five seconds after reconnecting for each request. Use `--settle-delay` to change the delay in milliseconds.
-- Shared Router Keepalive (`advanced.router_keepalive_minutes`) defaults to 60 minutes. In shared mode, the router checks in with Vitoconnect before capture starts and after that interval without a control request. It listens for follow-up requests for five seconds after each check-in. Set it to `0` to disable keepalive.
+- Additional Control CLI Arguments passes flags such as `--log-level info` to ember-router. Dedicated adapters reconnect automatically with `-gg` by default. In shared router mode, the router waits five seconds after reconnecting for each request. Use `--settle-delay` to change the delay in milliseconds.
+- Router Keepalive (`advanced.router_keepalive_minutes`) defaults to 60 minutes. Active sniffing checks in with Vitoconnect when capture starts and at each interval. Shared router mode checks in before capture starts and after that interval without a control request, then listens for up to five seconds. Set the interval to `0` to disable keepalive.
 
 #### D. Thermostat Control (Optional)
 
-Control lets you change a radiator thermostat's heating setpoint or a floor thermostat's requested output level from Home Assistant. Control uses ember-router, which operates an adapter with EmberZNet (NCP) firmware as a ZigBee router ("ViCare Repeater") joined to your ViCare network.
+Control lets you change a radiator thermostat's heating setpoint or a floor thermostat's requested output level from Home Assistant. The adapter used for control must have EmberZNet coordinator (NCP) firmware and be paired to your ViCare network as a repeater.
 
-**Set-up (required once, outside of this app):**
+**Pair the adapter once**
 
-The adapter used for control must be joined to your ViCare network as a repeater before enabling control. This cannot be done from within the app. On a machine that can reach the adapter (with Node.js, `ember-router` and `zbtk` installed), follow [Enable Thermostat Writes](https://github.com/kristian/ViLocal/blob/v3.7.5/README.md#5-optional-enable-thermostat-writes) in the ViLocal instructions ("Set Up Ember Router"). In short: generate an install code, derive the link key, `ember-router reset`, add a "ViCare Repeater (Unterputz)" in the ViCare app using the adapter's EUI64 and the install code, then run `ember-router join`. Stop anything else using the adapter while pairing.
+Stop other processes using the adapter and pair it from a machine that can reach it, with Node.js, ember-router, and ZBTK installed. With Ember Router 2.6.2, use `--log-level info` in place of `-v` in the pairing example. [ViLocal pairing instructions](https://github.com/kristian/ViLocal/blob/v3.8.0/README.md#set-up-ember-router)
 
-When thermostat control is enabled, the app passes `--answer-coordinator-requests` and defaults the manufacturer code to `UBISYS_TECHNOLOGIES_GMBH`. If your adapter was paired with a different manufacturer code, set it with `-m` in **Additional Control CLI Arguments**.
+In Ember Router control modes, the app passes `--answer-coordinator-requests` and defaults the manufacturer code to `UBISYS_TECHNOLOGIES_GMBH`. If your adapter was paired with a different manufacturer code, set it with `-m` in **Additional Control CLI Arguments**.
 
-Then enable control in the app configuration (**Thermostat Control**). Whether the capture adapter is shared depends on the Dedicated Control Interface / Path setting:
+Turn on **Enable Control** under **Thermostat Control** and choose a setup.
 
-- **Shared adapter** (Dedicated Control Interface / Path empty): The capture adapter is also used for control. Requires Capture Source `embersniff`, and the adapter must be the one paired in the previous step. While a command is sent, capture pauses briefly and may miss the command or the thermostat's response.
-- **Dedicated router** (Dedicated Control Interface / Path set, e.g. `tcp://192.168.1.43:6638`): A second adapter is used only for control. Capture can use any Capture Source and keeps running while commands are sent.
+- **Active Sniffing** is the preferred single-adapter mode. Select `embersniff` and the paired adapter under Capture Settings. Turn on **Active Sniffing** and leave **Dedicated Control Interface / Path** empty. The adapter sends commands while capture continues.
+- **Shared router** also uses one paired adapter with `embersniff`. Leave **Active Sniffing** off and **Dedicated Control Interface / Path** empty. Capture briefly pauses for each command.
+- **Dedicated router** sends commands through a second adapter while capture continues. Leave **Active Sniffing** off and enter the paired adapter's path under **Dedicated Control Interface / Path** (e.g. `tcp://192.168.1.43:6638`). Capture can use any source.
 
-In shared mode, Home Assistant shows a requested radiator setpoint right away because capture may miss the thermostat's report while paused. A later captured report can update the display.
+**Using Active Sniffing**
+
+On the first start, ViLocal backs up the paired capture adapter's tokens and keeps them up to date across app restarts. The app stores the token file, which includes the network key, in its private data under `/data/active-sniffing`. Allow time for ViLocal to see traffic from your devices before sending commands. The thermostat or its nearby router must be in direct radio range of the capture adapter. Active Sniffing is experimental. [Tested adapters](https://github.com/kristian/ViLocal/blob/v3.8.0/README.md#tested-devices)
+
+> [!IMPORTANT]
+> **Before running `ember-router` yourself on this adapter, follow the restore steps below and then stop ViLocal.** During Active Sniffing, ViLocal updates the send counters in the saved token file. Starting the router before restoring those tokens can make ViCare reject its messages because the adapter still holds older counters.
+
+To switch back to Ember Router, turn off **Active Sniffing**, keep **Enable Control** on, and restart ViLocal with the original capture adapter reachable at its saved address. The app restores the saved tokens to that adapter. Complete this step before replacing the adapter, changing its address, or re-pairing. Turning off **Enable Control** keeps the saved tokens for later.
+
+In shared router mode, Home Assistant shows a requested radiator setpoint right away because capture may miss the thermostat's report while paused. A later captured report can update the display.
 
 With **Enable Control** on, use a Home Assistant automation to turn a radiator's **External Window Open** switch on and off when a window contact sensor changes state. The **Window Open** sensor shows the state reported by the thermostat. See the [ViLocal documentation](https://github.com/kristian/ViLocal/blob/v3.7.0/README.md#external-window-open) for an example automation.
 
-Each floor heating zone shows its **Requested Output Level** and whether its output is active. Turn on **Enable Control** to request a level from 0 to 100%. With a shared adapter, the active state may take until the controller's next report to update. Vitoconnect can replace the requested level, and ViCare still manages temperature targets and schedules. See the [ViLocal floor thermostat documentation](https://github.com/kristian/ViLocal/blob/v3.7.0/README.md#floor-thermostats) for more details.
+Each floor heating zone shows its **Requested Output Level** and whether its output is active. Turn on **Enable Control** to request a level from 0 to 100%. In shared router mode, the active state may take until the controller's next report to update. Vitoconnect can replace the requested level, and ViCare still manages temperature targets and schedules. [ViLocal floor thermostat documentation](https://github.com/kristian/ViLocal/blob/v3.8.0/README.md#floor-thermostats)
 
-Both modes use a local socket for binary requests and replies between ViLocal and ember-router.
+If you have several radiator thermostats in one room, the room thermostat blueprint lets Home Assistant show and control them together. It requires Home Assistant 2026.10 or later. [Blueprint setup](https://github.com/kristian/ViLocal/blob/v3.8.0/README.md#thermostat-groups-in-home-assistant)
 
 #### E. Read and Write ZigBee Attributes from Home Assistant
 
-Turn on **Enable Control** and connect the Home Assistant MQTT integration to the same broker as ViLocal. Use **Developer Tools → Actions → MQTT: Publish** to send a request manually, or add an `mqtt.publish` action to an automation or script. ViLocal needs to have observed traffic from the target device to know its current ZigBee network address.
+MQTT attribute reads and writes require shared or dedicated Ember Router control. Connect the Home Assistant MQTT integration to the same broker as ViLocal. Use **Developer Tools → Actions → MQTT: Publish** to send a request manually, or add an `mqtt.publish` action to an automation or script. ViLocal needs to have observed traffic from the target device to know its current ZigBee network address.
 
 Use a topic in the form `<mqtt.topic>/<device-id>/<cluster>/<attribute>/<read or write>`. Use your device's hyphen-separated EUI or the floor zone ID described below. Replace `ViLocal` in the examples with your configured MQTT topic. Always leave **Retain** off for requests.
 
@@ -204,7 +214,7 @@ ViLocal learns the valve's range during everyday heating and ViCare calibration 
 A: Yes! Everything is 100% local. No cloud connectivity required.
 
 **Q: Is this invasive to my ViCare network?**<br>
-A: No. ViLocal only listens passively by default. Only if you enable control, commands are sent to your thermostats through the configured ember-router adapter.
+A: ViLocal listens passively by default. Enable Control allows the app to send thermostat commands to your ViCare network.
 
 **Q: Can I control my thermostats?**<br>
 A: Yes, optionally. Enable and set up thermostat control, see [Thermostat Control](#d-thermostat-control-optional).

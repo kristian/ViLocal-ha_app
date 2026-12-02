@@ -36,14 +36,17 @@ configuration:
         description: "Präfix für die MQTT-Erkennung in Home Assistant (Standardwert homeassistant)"
   control:
     name: Thermostatsteuerung
-    description: "Damit kannst du ViCare-Thermostate aus Home Assistant steuern. Dafür brauchst du einen Adapter mit EmberZNet-Firmware (NCP), der als Repeater mit deinem ViCare-Netzwerk gekoppelt ist. Du kannst einen EmberZNet-Adapter für Mitschnitt und Steuerung gemeinsam nutzen oder einen zweiten Adapter für die Steuerung einsetzen. Die Einrichtung ist im Tab Dokumentation beschrieben."
+    description: "Damit kannst du ViCare-Thermostate aus Home Assistant steuern. Dafür brauchst du einen Adapter mit EmberZNet-Firmware (NCP), der als Repeater mit deinem ViCare-Netzwerk gekoppelt ist. Die verfügbaren Betriebsarten findest du im Tab Dokumentation."
     fields:
       enabled:
         name: Steuerung aktivieren
         description: "Leitet Thermostatbefehle an das ViCare-Netzwerk weiter. Lass die Steuerung deaktiviert, wenn du die Geräte nur überwachen möchtest."
+      active_sniffing:
+        name: Aktiver Mitschnitt
+        description: "Sendet Thermostatbefehle ohne Unterbrechung des Mitschnitts. Aktiviere die Steuerung, nutze den gekoppelten Adapter mit ember-sniff und lass die Schnittstelle für die Steuerung leer."
       dedicated_interface:
         name: Schnittstelle / Pfad für die Steuerung
-        description: "Optionaler serieller oder TCP-Pfad eines zweiten Adapters für ember-router (z. B. tcp://192.168.1.43:6638). Lass das Feld leer, um den gekoppelten Adapter mit ember-sniff gemeinsam zu nutzen. Dann pausiert der Mitschnitt kurz für jeden Befehl und Home Assistant zeigt die angeforderten Solltemperaturen der Heizkörper sofort an."
+        description: "Optionaler serieller oder TCP-Pfad eines zweiten Adapters für ember-router (z. B. tcp://192.168.1.43:6638). Lass das Feld leer, wenn der gekoppelte Adapter auch für den Mitschnitt verwendet wird."
   thermostats:
     name: Heizkörperthermostate
     description: "ViCare-Heizkörperthermostate mit Seriennummer und optional zugeordnetem Klimasensor einrichten"
@@ -128,10 +131,10 @@ configuration:
         description: "Optionale Kommandozeilenargumente für das gewählte Mitschnittwerkzeug (z. B. -n -vvv -s 0 für tcpdump oder -v -P 10 für ember-sniff)"
       control_add_cli_args:
         name: Zusätzliche Argumente für die Steuerung
-        description: "Optionale Argumente für ember-router, etwa -v. Mit -m kannst du den beim Koppeln verwendeten Herstellercode angeben. Standardmäßig verwendet die App UBISYS_TECHNOLOGIES_GMBH."
+        description: "Optionale Argumente für ember-router, etwa --log-level info. Mit -m kannst du den beim Koppeln verwendeten Herstellercode angeben. Standardmäßig verwendet die App UBISYS_TECHNOLOGIES_GMBH."
       router_keepalive_minutes:
-        name: Keepalive bei gemeinsam genutztem Adapter (Minuten)
-        description: "Der gemeinsam genutzte Adapter meldet sich vor dem Mitschnitt bei Vitoconnect und danach, wenn für die eingestellte Dauer kein Steuerbefehl eingeht. Standardmäßig sind es 60 Minuten. Mit 0 deaktivierst du das Keepalive. Weitere Meldungen unterbrechen den Mitschnitt kurz."
+        name: Router-Keepalive (Minuten)
+        description: "Intervall für Meldungen an Vitoconnect beim aktiven Mitschnitt und im gemeinsamen Routerbetrieb. Standardmäßig sind es 60 Minuten. Mit 0 deaktivierst du das Keepalive."
       log_level:
         name: Protokollstufe
         description: "Detailgrad der ViLocal-Protokollierung"

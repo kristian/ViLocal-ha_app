@@ -1,5 +1,5 @@
 name: "ViLocal"
-version: "2.3.3"
+version: "2.4.0"
 slug: vilocal
 description: "Local integration for Viessmann ViCare devices"
 url: "https://github.com/kristian/ViLocal-ha_app"
@@ -33,6 +33,7 @@ options:
     device_discovery_prefix: "homeassistant"
   control:
     enabled: false
+    active_sniffing: false
     dedicated_interface: ""
   thermostats: []
   floor_thermostats: []
@@ -62,6 +63,7 @@ schema:
     device_discovery_prefix: "str"
   control:
     enabled: bool
+    active_sniffing: bool
     dedicated_interface: "str?"
   thermostats:
     - serial_no: "str"

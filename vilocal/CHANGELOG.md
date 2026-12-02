@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.0] - 2026-12-02
+
+> [!NOTE]
+> **Active Sniffing** is now the preferred control mode for a single compatible EmberZNet adapter. It sends thermostat commands while monitoring continues. After pairing the adapter, turn on **Active Sniffing** under **Thermostat Control**. The app handles the handover when you switch modes. See the Documentation tab for setup.
+>
+> The room thermostat blueprint can group several radiators under one heating control in Home Assistant. [Blueprint setup](https://github.com/kristian/ViLocal/blob/v3.8.0/README.md#thermostat-groups-in-home-assistant)
+
+- Bump ViLocal to 3.8.0, ember-sniff to 1.6.1, and ember-router to 2.6.2. [Upstream changes](https://github.com/kristian/ViLocal/compare/v3.7.5...v3.8.0)
+- Add optional active sniffing with automatic token backup, persistent send counters, and token restore when returning to Ember Router control. The existing router keepalive setting also applies to active sniffing.
+- Use `--log-level` for Ember Router logging and translate existing verbosity flags on upgrade.
+
 ## [2.3.3] - 2026-11-28
 
 > [!NOTE]
