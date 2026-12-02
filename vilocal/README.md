@@ -2,7 +2,7 @@
 
 Local integration of Viessmann ViCare thermostats (radiator and floor) and climate sensors into Home Assistant.
 
-With optional Active Sniffing, one paired EmberZNet adapter can keep monitoring devices while it sends thermostat commands. The app saves the adapter's tokens across restarts and restores them when you switch back to Ember Router control.
+You can enable active thermostat control in the app settings after completing the setup for your hardware, including pairing a compatible adapter with your ViCare network.
 
 > [!TIP]
 > Refer to the **[Documentation](./documentation)** for all set-up instructions.
