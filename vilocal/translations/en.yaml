@@ -43,7 +43,7 @@ configuration:
         description: "Forward thermostat commands to the ViCare network. Leave disabled to monitor devices only."
       active_sniffing:
         name: Active Sniffing
-        description: "Send thermostat commands without pausing capture. Enable Control, use the paired adapter with ember-sniff, and leave the dedicated control interface empty."
+        description: "Send thermostat commands without pausing capture. Enable Control, use ember-sniff with an adapter paired using the UBISYS_TECHNOLOGIES_GMBH manufacturer code, and leave the dedicated control interface empty."
       dedicated_interface:
         name: Dedicated Control Interface / Path
         description: "Optional serial/TCP path of a second ember-router adapter for control (e.g., tcp://192.168.1.43:6638). Leave empty to use the paired capture adapter for control."
@@ -132,9 +132,6 @@ configuration:
       control_add_cli_args:
         name: Additional Control CLI Arguments
         description: "Optional flags for ember-router, such as --log-level info. Use -m to supply a different pairing manufacturer code. The default is UBISYS_TECHNOLOGIES_GMBH."
-      router_keepalive_minutes:
-        name: Router Keepalive (minutes)
-        description: "Vitoconnect check-in interval for active sniffing and shared router mode. Defaults to 60 minutes. Set to 0 to disable."
       log_level:
         name: Log Level
         description: "ViLocal log verbosity"

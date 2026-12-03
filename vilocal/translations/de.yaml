@@ -43,7 +43,7 @@ configuration:
         description: "Leitet Thermostatbefehle an das ViCare-Netzwerk weiter. Lass die Steuerung deaktiviert, wenn du die Geräte nur überwachen möchtest."
       active_sniffing:
         name: Aktiver Mitschnitt
-        description: "Sendet Thermostatbefehle ohne Unterbrechung des Mitschnitts. Aktiviere die Steuerung, nutze den gekoppelten Adapter mit ember-sniff und lass die Schnittstelle für die Steuerung leer."
+        description: "Sendet Thermostatbefehle ohne Unterbrechung des Mitschnitts. Aktiviere die Steuerung, nutze ember-sniff mit einem Adapter, der mit dem Herstellercode UBISYS_TECHNOLOGIES_GMBH gekoppelt wurde, und lass die Schnittstelle für die Steuerung leer."
       dedicated_interface:
         name: Schnittstelle / Pfad für die Steuerung
         description: "Optionaler serieller oder TCP-Pfad eines zweiten Adapters für ember-router (z. B. tcp://192.168.1.43:6638). Lass das Feld leer, wenn der gekoppelte Adapter auch für den Mitschnitt verwendet wird."
@@ -132,9 +132,6 @@ configuration:
       control_add_cli_args:
         name: Zusätzliche Argumente für die Steuerung
         description: "Optionale Argumente für ember-router, etwa --log-level info. Mit -m kannst du den beim Koppeln verwendeten Herstellercode angeben. Standardmäßig verwendet die App UBISYS_TECHNOLOGIES_GMBH."
-      router_keepalive_minutes:
-        name: Router-Keepalive (Minuten)
-        description: "Intervall für Meldungen an Vitoconnect beim aktiven Mitschnitt und im gemeinsamen Routerbetrieb. Standardmäßig sind es 60 Minuten. Mit 0 deaktivierst du das Keepalive."
       log_level:
         name: Protokollstufe
         description: "Detailgrad der ViLocal-Protokollierung"

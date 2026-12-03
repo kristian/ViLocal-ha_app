@@ -128,7 +128,6 @@ Only change advanced options when you have a clear reason:
 - Publish unknown devices: enable if you want data from unlisted devices
 - Unwrap layers: packet parsing tuning for special setups
 - Additional Control CLI Arguments passes flags such as `--log-level info` to ember-router. Dedicated adapters reconnect automatically with `-gg` by default. In shared router mode, the router waits five seconds after reconnecting for each request. Use `--settle-delay` to change the delay in milliseconds.
-- Router Keepalive (`advanced.router_keepalive_minutes`) defaults to 60 minutes. Active sniffing checks in with Vitoconnect when capture starts and at each interval. Shared router mode checks in before capture starts and after that interval without a control request, then listens for up to five seconds. Set the interval to `0` to disable keepalive.
 
 #### D. Thermostat Control (Optional)
 
@@ -136,19 +135,19 @@ Control lets you change a radiator thermostat's heating setpoint or a floor ther
 
 **Pair the adapter once**
 
-Stop other processes using the adapter and pair it from a machine that can reach it, with Node.js, ember-router, and ZBTK installed. With Ember Router 2.6.2, use `--log-level info` in place of `-v` in the pairing example. [ViLocal pairing instructions](https://github.com/kristian/ViLocal/blob/v3.8.0/README.md#set-up-ember-router)
+Stop other processes using the adapter and pair it from a machine that can reach it, with Node.js, Ember Router 2.7.2 or later, and ZBTK installed. For Active Sniffing, pair with `-m UBISYS_TECHNOLOGIES_GMBH` as shown in the guide. If you already use Active Sniffing and need to re-pair, restore the saved tokens using the steps below first. [ViLocal pairing instructions](https://github.com/kristian/ViLocal/blob/v3.9.0/README.md#set-up-ember-router)
 
 In Ember Router control modes, the app passes `--answer-coordinator-requests` and defaults the manufacturer code to `UBISYS_TECHNOLOGIES_GMBH`. If your adapter was paired with a different manufacturer code, set it with `-m` in **Additional Control CLI Arguments**.
 
 Turn on **Enable Control** under **Thermostat Control** and choose a setup.
 
-- **Active Sniffing** is the preferred single-adapter mode. Select `embersniff` and the paired adapter under Capture Settings. Turn on **Active Sniffing** and leave **Dedicated Control Interface / Path** empty. The adapter sends commands while capture continues.
-- **Shared router** also uses one paired adapter with `embersniff`. Leave **Active Sniffing** off and **Dedicated Control Interface / Path** empty. Capture briefly pauses for each command.
+- **Active Sniffing** is the preferred single-adapter mode. Select `embersniff` and the paired adapter under Capture Settings. Turn on **Active Sniffing** and leave **Dedicated Control Interface / Path** empty. The adapter sends commands and answers Vitoconnect's checks while capture continues.
+- **Shared router** also uses one paired adapter with `embersniff`. Leave **Active Sniffing** off and **Dedicated Control Interface / Path** empty. Capture briefly pauses for each command. ViCare may show the repeater as timed out between commands.
 - **Dedicated router** sends commands through a second adapter while capture continues. Leave **Active Sniffing** off and enter the paired adapter's path under **Dedicated Control Interface / Path** (e.g. `tcp://192.168.1.43:6638`). Capture can use any source.
 
 **Using Active Sniffing**
 
-On the first start, ViLocal backs up the paired capture adapter's tokens and keeps them up to date across app restarts. The app stores the token file, which includes the network key, in its private data under `/data/active-sniffing`. Allow time for ViLocal to see traffic from your devices before sending commands. The thermostat or its nearby router must be in direct radio range of the capture adapter. ViLocal reads values back after a write is delivered so Home Assistant can show the value the device is using. Active Sniffing is experimental. [Tested adapters](https://github.com/kristian/ViLocal/blob/v3.8.2/README.md#tested-devices)
+On the first start, ViLocal backs up the paired capture adapter's tokens and keeps them up to date across app restarts. The app stores the token file, which includes the network key, in its private data under `/data/active-sniffing`. Allow time for ViLocal to see traffic from your devices before sending commands. The thermostat or its nearby router must be in direct radio range of the capture adapter. ViLocal reads values back after a write is delivered so Home Assistant can show the value the device is using. Active Sniffing is experimental. [Tested adapters](https://github.com/kristian/ViLocal/blob/v3.9.0/README.md#tested-devices)
 
 > [!IMPORTANT]
 > **Before running `ember-router` yourself on this adapter, follow the restore steps below and then stop ViLocal.** During Active Sniffing, ViLocal updates the send counters in the saved token file. Starting the router before restoring those tokens can make ViCare reject its messages because the adapter still holds older counters.
@@ -157,7 +156,7 @@ To switch back to Ember Router, turn off **Active Sniffing**, keep **Enable Cont
 
 In shared router mode, Home Assistant shows a requested radiator setpoint right away because capture may miss the thermostat's report while paused. A later captured report can update the display.
 
-With **Enable Control** on, use a Home Assistant automation to turn a radiator's **External Window Open** switch on and off when a window contact sensor changes state. Once ViLocal has seen traffic from the thermostat, it checks the switch state about every three minutes. The **Window Open** sensor shows the state reported by the thermostat. [Example automation](https://github.com/kristian/ViLocal/blob/v3.8.2/README.md#external-window-open)
+With **Enable Control** on, use a Home Assistant automation to turn a radiator's **External Window Open** switch on and off when a window contact sensor changes state. Once ViLocal has seen traffic from the thermostat, it checks the switch state about every three minutes. The **Window Open** sensor shows the state reported by the thermostat. [Example automation](https://github.com/kristian/ViLocal/blob/v3.9.0/README.md#external-window-open)
 
 Each floor heating zone shows its **Requested Output Level** and whether its output is active. Turn on **Enable Control** to request a level from 0 to 100%. In shared router mode, the active state may take until the controller's next report to update. Vitoconnect can replace the requested level, and ViCare still manages temperature targets and schedules. [ViLocal floor thermostat documentation](https://github.com/kristian/ViLocal/blob/v3.8.0/README.md#floor-thermostats)
 
@@ -223,7 +222,7 @@ A: Yes, optionally. Enable and set up thermostat control, see [Thermostat Contro
 A: Valve position is shown as **Unavailable** while ViLocal is learning the valve's range, during thermostat calibration, or when ViLocal is offline. You can try moving the valve manually to help ViLocal learn its range. See the [ViLocal valve position documentation](https://github.com/kristian/ViLocal/blob/v3.7.3/README.md#thermostat-valve-positions) for more details.
 
 **Q: What hardware do I need?**<br>
-A: A ZigBee sniffing device like SMLIGHT SLZB-06M or Ubisys Wireshark stick. See [tested devices](https://github.com/kristian/zbtk/blob/main/docs/tested-capture-devices.md).
+A: A ZigBee capture adapter, such as the SMLIGHT SLZB-06M, Ubisys Wireshark stick, or Home Assistant Connect ZBT-1 (SkyConnect). [Tested adapters for capture and control](https://github.com/kristian/ViLocal/blob/v3.9.0/README.md#tested-devices)
 
 **Q: How do I get the network key?**<br>
 A: Follow the instructions in [ViLocal instructions](https://github.com/kristian/ViLocal#set-up--installation).

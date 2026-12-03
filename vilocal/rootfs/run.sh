@@ -23,7 +23,6 @@ CONTROL_ENABLED=$(bashio::config 'control.enabled')
 ACTIVE_SNIFFING=$(bashio::config 'control.active_sniffing' false)
 CONTROL_INTERFACE=$(bashio::config 'control.dedicated_interface')
 CONTROL_CLI_ARGS=$(bashio::config 'advanced.control_add_cli_args')
-ROUTER_KEEPALIVE_MINUTES=$(bashio::config 'advanced.router_keepalive_minutes' 60)
 LANGUAGE=$(bashio::config 'advanced.language' en)
 
 # Validate required configuration
@@ -51,10 +50,6 @@ if [ "$CONTROL_ENABLED" = "true" ] && [ "$ACTIVE_SNIFFING" = "true" ]; then
         bashio::log.error "Clear the Dedicated Control Interface to use Active Sniffing with the capture adapter."
         exit 1
     fi
-    if [ "$ROUTER_KEEPALIVE_MINUTES" -gt 35791 ]; then
-        bashio::log.error "Active Sniffing supports keepalive intervals up to 35791 minutes."
-        exit 1
-    fi
     CONTROL_MODE="active"
     OPTIMISTIC_CLIMATE_CONTROL=true
     PASS_THROUGH_COMMANDS='"/tmp/vilocal-commands.pipe"'
@@ -78,10 +73,6 @@ elif [ "$CONTROL_ENABLED" = "true" ]; then
         CONTROL_ADAPTER="$CONTROL_INTERFACE"
     fi
     bashio::log.info "Thermostat control enabled (mode: $CONTROL_MODE, adapter: $CONTROL_ADAPTER)"
-fi
-
-if [[ "$CONTROL_MODE" == active || "$CONTROL_MODE" == shared ]] && [ "$ROUTER_KEEPALIVE_MINUTES" -gt 0 ]; then
-    CONTROL_PREFIX+=(--router-keepalive "$ROUTER_KEEPALIVE_MINUTES")
 fi
 
 if [[ "$CONTROL_MODE" == shared || "$CONTROL_MODE" == dedicated ]]; then

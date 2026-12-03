@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.5.0] - 2026-12-03
+
+> [!NOTE]
+> **Active Sniffing** now answers Vitoconnect's checks while monitoring continues, so the repeater can stay online in ViCare. It also fixes an issue that could cause devices to ignore thermostat commands. Active Sniffing requires an adapter paired with the `UBISYS_TECHNOLOGIES_GMBH` manufacturer code. See the Documentation tab for pairing instructions.
+>
+> The **Router Keepalive** setting has been removed. In shared router mode, ViCare may show the repeater as timed out between commands.
+
+- Bump ViLocal to 3.9.0 and ember-router to 2.7.3. [Upstream changes](https://github.com/kristian/ViLocal/compare/v3.8.2...v3.9.0)
+- Send Link Status messages and respond to coordinator and routing-table requests in Active Sniffing. Reserve outgoing frame counters in blocks to match the adapter's firmware.
+- Use a common command path for thermostat writes and the External Window Open poll across control modes.
+- ember-router refuses to overwrite a newer token backup for the same adapter.
+- Remove the `advanced.router_keepalive_minutes` option and the corresponding launcher flag.
+
 ## [2.4.1] - 2026-12-02
 
 - Bump ViLocal to 3.8.2. Active Sniffing reads back thermostat changes, and ViLocal polls the External Window Open state so the switch can show the correct value after a restart. [Upstream changes](https://github.com/kristian/ViLocal/compare/v3.8.0...v3.8.2)
