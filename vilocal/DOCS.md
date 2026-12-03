@@ -29,7 +29,7 @@ By default ViLocal monitors your devices through passive sniffing. Changing radi
 ## Quick Start
 
 1. **Install sniffing hardware** (e.g. SMLIGHT SLZB-06M or Ubisys Wireshark stick, see [tested devices](https://github.com/kristian/zbtk/blob/main/docs/tested-capture-devices.md))
-2. **Capture your ZigBee network key** (see [ViLocal docs](https://github.com/kristian/ViLocal#set-up--installation))
+2. **Find your ZigBee network key** (see [ViLocal set-up docs.](https://github.com/kristian/ViLocal#set-up--installation))
 3. **Install this app** from Home Assistant app menu
 4. **Configure MQTT** and enter your network key
 5. **Add thermostats/climate sensors**
@@ -42,7 +42,7 @@ By default ViLocal monitors your devices through passive sniffing. Changing radi
 - Home Assistant (OS, Container, or Supervised)
 - MQTT broker (best use Mosquitto app)
 - ZigBee sniffing hardware
-- ZigBee network key (captured from your network, see [ViLocal instructions](https://github.com/kristian/ViLocal#set-up--installation))
+- ZigBee network key (see [section 1. and 2. of ViLocal's instructions](https://github.com/kristian/ViLocal#set-up--installation))
 
 ### Add the Repository
 
@@ -225,7 +225,7 @@ A: Valve position is shown as **Unavailable** while ViLocal is learning the valv
 A: A ZigBee capture adapter, such as the SMLIGHT SLZB-06M, Ubisys Wireshark stick, or Home Assistant Connect ZBT-1 (SkyConnect). [Tested adapters for capture and control](https://github.com/kristian/ViLocal/blob/v3.9.0/README.md#tested-devices)
 
 **Q: How do I get the network key?**<br>
-A: Follow the instructions in [ViLocal instructions](https://github.com/kristian/ViLocal#set-up--installation).
+A: See [ViLocal's network key setup instructions](https://github.com/kristian/ViLocal#2-find-the-channel-and-network-key-of-your-vicare-network).
 
 ## Other Documentation
 
