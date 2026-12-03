@@ -10,7 +10,7 @@ RUN apk add --no-cache \
     coreutils \
     ca-certificates \
     libusb && \
-    npm install -g corepack ember-sniff@1.6.1 ember-router@2.7.3 && \
+    npm install -g corepack ember-sniff@1.6.1 ember-router@2.8.1 && \
     corepack enable
 
 # Build and install whsniff (CC2531 sniffer tool)
@@ -29,7 +29,7 @@ RUN apk add --no-cache --virtual .whsniff-build-deps \
 RUN cd /tmp && \
     git clone https://github.com/kristian/ViLocal.git && \
     cd ViLocal && \
-    git checkout refs/tags/v3.9.0 && \
+    git checkout refs/tags/v3.9.1 && \
     corepack yarn install --immutable && \
     mv /tmp/ViLocal /app
 

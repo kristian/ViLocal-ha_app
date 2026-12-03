@@ -135,7 +135,7 @@ Control lets you change a radiator thermostat's heating setpoint or a floor ther
 
 **Pair the adapter once**
 
-Stop other processes using the adapter and pair it from a machine that can reach it, with Node.js, Ember Router 2.7.2 or later, and ZBTK installed. For Active Sniffing, pair with `-m UBISYS_TECHNOLOGIES_GMBH` as shown in the guide. If you already use Active Sniffing and need to re-pair, restore the saved tokens using the steps below first. [ViLocal pairing instructions](https://github.com/kristian/ViLocal/blob/v3.9.0/README.md#set-up-ember-router)
+If you paired the adapter to find your network key, you can reuse that pairing. Otherwise, stop other processes using the adapter and pair it from a machine that can reach it, with Node.js, Ember Router 2.8.1 or later, and ZBTK installed. For Active Sniffing, pair with `-m UBISYS_TECHNOLOGIES_GMBH` as shown in the guide. If you already use Active Sniffing and need to re-pair, restore the saved tokens using the steps below first. [ViLocal pairing instructions](https://github.com/kristian/ViLocal/blob/v3.9.1/README.md#recommended-pair-your-adapter-as-a-router)
 
 In Ember Router control modes, the app passes `--answer-coordinator-requests` and defaults the manufacturer code to `UBISYS_TECHNOLOGIES_GMBH`. If your adapter was paired with a different manufacturer code, set it with `-m` in **Additional Control CLI Arguments**.
 
@@ -156,7 +156,7 @@ To switch back to Ember Router, turn off **Active Sniffing**, keep **Enable Cont
 
 In shared router mode, Home Assistant shows a requested radiator setpoint right away because capture may miss the thermostat's report while paused. A later captured report can update the display.
 
-With **Enable Control** on, use a Home Assistant automation to turn a radiator's **External Window Open** switch on and off when a window contact sensor changes state. Once ViLocal has seen traffic from the thermostat, it checks the switch state about every three minutes. The **Window Open** sensor shows the state reported by the thermostat. [Example automation](https://github.com/kristian/ViLocal/blob/v3.9.0/README.md#external-window-open)
+With **Enable Control** on, use a Home Assistant automation to turn a radiator's **External Window Open** switch on and off when a window contact sensor changes state. Once ViLocal has seen traffic from the thermostat, it checks the switch state about every three minutes. The **Window Open** sensor shows the state reported by the thermostat. [Example automation](https://github.com/kristian/ViLocal/blob/v3.9.1/README.md#external-window-open)
 
 Each floor heating zone shows its **Requested Output Level** and whether its output is active. Turn on **Enable Control** to request a level from 0 to 100%. In shared router mode, the active state may take until the controller's next report to update. Vitoconnect can replace the requested level, and ViCare still manages temperature targets and schedules. [ViLocal floor thermostat documentation](https://github.com/kristian/ViLocal/blob/v3.8.0/README.md#floor-thermostats)
 
