@@ -66,16 +66,16 @@ configuration:
       climate_sensor_serial_no:
         name: Klimasensor
         description: "Optionale Seriennummer des zugeordneten Klimasensors für Temperatur und Luftfeuchtigkeit"
-  floor_thermostats:
-    name: Fußbodenthermostate
-    description: "Füge für jede ViCare-Fußbodenheizungszone, die du in Home Assistant sehen möchtest, einen Eintrag hinzu."
+  floor_heating_zones:
+    name: Fußbodenthermostat-Zonen
+    description: "Füge für jede Fußbodenthermostat-Zone aus ViCare, die du in Home Assistant sehen möchtest, einen Eintrag hinzu."
     fields:
       serial_no:
-        name: Seriennummer der Steuereinheit
-        description: "Seriennummer oder EUI-64 der Fußbodenheizungssteuerung. Verwende für alle Zonen derselben Steuereinheit dieselbe Nummer."
-      endpoint:
-        name: Zigbee-Endpunkt
-        description: "Endpunktnummer der Zone an der Steuereinheit (1–240)"
+        name: Seriennummer des Thermostats
+        description: "Seriennummer oder EUI-64 des Fußbodenthermostats. Verwende für alle Zonen desselben Thermostats dieselbe Nummer."
+      zone:
+        name: Zone
+        description: "Nummer der Zone von 1 bis 6. In der ViCare-App besteht die ID einer Zone aus der Seriennummer des Thermostats und der Zonennummer, z. B. AB-CD-EF-12-34-56-78-91-05 für Zone 5."
       name:
         name: Name
         description: "Name der Zone in Home Assistant (z. B. Fußbodenheizung Bad)"
@@ -113,7 +113,7 @@ configuration:
         description: "Legt nur die Sprache der Standardnamen von Geräten und Entitäten fest. Wähle en für Englisch (Standard) oder de für Deutsch. Diese Einstellung entfällt, sobald ViLocal automatisch die Sprache der Home-Assistant-Instanz übernehmen kann."
       publish_unknown_devices:
         name: Unbekannte Geräte veröffentlichen
-        description: "Erkennt Heizkörperthermostate und Klimasensoren automatisch, auch wenn sie hier fehlen. Füge Fußbodenheizungszonen unter Fußbodenthermostate hinzu."
+        description: "Erkennt Heizkörperthermostate und Klimasensoren automatisch, auch wenn sie hier fehlen."
       filter_pan_id:
         name: PAN-ID-Filter
         description: "Optionaler Filter für ein bestimmtes Zigbee-Netzwerk. ViLocal verarbeitet dann nur Pakete aus diesem Netzwerk. Gib die PAN-ID mit vier Hexadezimalzeichen ein (z. B. 1A2B). Ein leeres Feld deaktiviert den Filter."

@@ -225,29 +225,45 @@ if [ -n "$THERMOSTATS" ] && [ "$THERMOSTATS" != "[]" ]; then
     done
 fi
 
-# Add one floor thermostat per configured controller endpoint.
-FLOOR_THERMOSTATS=$(jq -c '.floor_thermostats[]?' '/data/options.json')
-if [ -n "$FLOOR_THERMOSTATS" ]; then
-    bashio::log.info "Adding floor thermostats configuration..."
-    floor_index=0
-    while IFS= read -r floor_thermostat; do
-        ENTITY_ID=$(jq -r '.entity_id // empty' <<< "$floor_thermostat")
+# Floor heating zones used to be floor_thermostats with the zone as Zigbee endpoint: move them to
+# floor_heating_zones on the first start. options.json no longer has the old list, but the Supervisor
+# still returns it with the stored options, until the configuration is saved. Zones entered anew win.
+FLOOR_HEATING_ZONES=$(jq -c '.floor_heating_zones // []' '/data/options.json')
+if STORED_OPTIONS=$(bashio::api.supervisor GET /addons/self/info false .options) &&
+    jq -e 'has("floor_thermostats")' <<< "$STORED_OPTIONS" > /dev/null; then
+    STORED_OPTIONS=$(jq -c 'if (.floor_heating_zones // []) == [] then .floor_heating_zones = [.floor_thermostats[]
+        | .zone = .endpoint | del(.endpoint)] else . end | del(.floor_thermostats)' <<< "$STORED_OPTIONS")
+    FLOOR_HEATING_ZONES=$(jq -c '.floor_heating_zones' <<< "$STORED_OPTIONS")
+    if bashio::api.supervisor POST /addons/self/options "$(jq -c '{options: .}' <<< "$STORED_OPTIONS")" > /dev/null; then
+        [ "$FLOOR_HEATING_ZONES" = "[]" ] || bashio::log.info "Moved the floor thermostats to the floor thermostat zones."
+    else
+        bashio::log.warning "Could not save the floor thermostat zones. Check them in the configuration."
+    fi
+fi
+
+# Add the configured floor heating zones.
+FLOOR_HEATING_ZONES=$(jq -c '.[]' <<< "$FLOOR_HEATING_ZONES")
+if [ -n "$FLOOR_HEATING_ZONES" ]; then
+    bashio::log.info "Adding floor thermostat zones configuration..."
+    zone_index=0
+    while IFS= read -r floor_heating_zone; do
+        ENTITY_ID=$(jq -r '.entity_id // empty' <<< "$floor_heating_zone")
         if [ -z "$ENTITY_ID" ]; then
-            NAME=$(jq -r '.name' <<< "$floor_thermostat")
+            NAME=$(jq -r '.name' <<< "$floor_heating_zone")
             ENTITY_ID=$(normalize_entity_id "$NAME")
         fi
 
-        jq -r --arg id "${ENTITY_ID:-floor_thermostat_${floor_index}}" '
+        jq -r --arg id "${ENTITY_ID:-floor_heating_zone_${zone_index}}" '
             "",
-            "[floor_thermostats.\($id | tojson)]",
+            "[floor_heating_valves.\($id | tojson)]",
             "serial_no = \(.serial_no | tojson)",
-            "endpoint = \(.endpoint)",
+            "endpoint = \(.zone)",
             "name = \(.name | tojson)",
             (.suggested_area | select(. != null and . != "") | "suggested_area = \(tojson)"),
             (.climate_sensor_serial_no | select(. != null and . != "") | "climate_sensor_serial_no = \(tojson)")
-        ' <<< "$floor_thermostat" >> "$VILOCAL_CONFIG_FILE"
-        floor_index=$((floor_index + 1))
-    done <<< "$FLOOR_THERMOSTATS"
+        ' <<< "$floor_heating_zone" >> "$VILOCAL_CONFIG_FILE"
+        zone_index=$((zone_index + 1))
+    done <<< "$FLOOR_HEATING_ZONES"
 fi
 
 # Add climate sensors if configured

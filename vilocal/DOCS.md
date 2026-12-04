@@ -19,7 +19,7 @@ It works by passively sniffing ZigBee communication between your ViCare devices 
 ### Supported ViCare Devices
 
 - **Viessmann ViCare Thermostat Radiator Valves (TRVs)**
-- **Viessmann ViCare Floor Thermostats**
+- **Viessmann ViCare Floor Thermostats** with up to six zones each
 - **Viessmann ViCare Climate Sensors** (temperature/humidity)
 
 **Important:**
@@ -110,11 +110,11 @@ For each device, enter the following.
 - Friendly name (e.g. "Living Room Thermostat")
 - Optional Entity ID override (slug only, without domain). If left empty, it is generated from Name using Home Assistant-like slug rules (lowercase, spaces/camel-case converted to `_`, diacritics normalized, e.g. `Gäste WC` -> `gaste_wc`).
 - Suggested area (optional)
-- For radiator and floor thermostats, you can link a climate sensor by serial number to show its temperature and humidity readings.
+- For radiator thermostats and floor thermostat zones, you can link a climate sensor by serial number to show its temperature and humidity readings.
 
-Under **Floor Thermostats**, add one entry for each zone you want to see in Home Assistant. Enter the controller's eight-byte serial number and the zone's Zigbee endpoint (1–240). Zones on the same controller share its serial number. Give each zone a distinct name or Entity ID. ViLocal adds the floor controller automatically and shows its **Supply Temperature**.
+Under **Floor Thermostat Zones**, add one entry for each zone you want to see in Home Assistant. Enter the floor thermostat's eight-byte serial number and the zone number (1–6). Zones on the same thermostat share its serial number. Give each zone a distinct name or Entity ID. ViLocal adds the floor thermostat automatically and shows its **Supply Temperature**.
 
-To find a zone's endpoint, listen to `ViLocal/+/0x0008/0x4004` in the Home Assistant MQTT integration. Use your configured topic prefix in place of `ViLocal` if needed. The last two hex digits of the zone ID give the endpoint. For example, `AB-CD-EF-12-34-56-78-91-0A` is endpoint 10.
+The ViCare app shows a zone's ID as the thermostat's serial number followed by the zone number. For example, `AB-CD-EF-12-34-56-78-91-05` is zone 5 of the floor thermostat `AB-CD-EF-12-34-56-78-91`.
 
 #### C. Advanced Settings (Optional)
 
@@ -131,7 +131,7 @@ Only change advanced options when you have a clear reason:
 
 #### D. Thermostat Control (Optional)
 
-Control lets you change a radiator thermostat's heating setpoint or a floor thermostat's requested output level from Home Assistant. The adapter used for control must have EmberZNet coordinator (NCP) firmware and be paired to your ViCare network as a repeater.
+Control lets you change a radiator thermostat's heating setpoint or a floor thermostat zone's requested output level from Home Assistant. The adapter used for control must have EmberZNet coordinator (NCP) firmware and be paired to your ViCare network as a repeater.
 
 **Pair the adapter once**
 
@@ -158,7 +158,7 @@ In shared router mode, Home Assistant shows a requested radiator setpoint right 
 
 With **Enable Control** on, use a Home Assistant automation to turn a radiator's **External Window Open** switch on and off when a window contact sensor changes state. Once ViLocal has seen traffic from the thermostat, it checks the switch state about every three minutes. The **Window Open** sensor shows the state reported by the thermostat. [Example automation](https://github.com/kristian/ViLocal/blob/v3.9.1/README.md#external-window-open)
 
-Each floor heating zone shows its **Requested Output Level** and whether its output is active. Turn on **Enable Control** to request a level from 0 to 100%. In shared router mode, the active state may take until the controller's next report to update. Vitoconnect can replace the requested level, and ViCare still manages temperature targets and schedules. [ViLocal floor thermostat documentation](https://github.com/kristian/ViLocal/blob/v3.8.0/README.md#floor-thermostats)
+Each floor thermostat zone shows its **Requested Output Level** and whether its output is active. Turn on **Enable Control** to request a level from 0 to 100%. In shared router mode, the active state may take until the floor thermostat's next report to update. Vitoconnect can replace the requested level, and ViCare still manages temperature targets and schedules. [ViLocal floor heating documentation](https://github.com/kristian/ViLocal/blob/v3.10.1/README.md#floor-heating)
 
 If you have several radiator thermostats in one room, the room thermostat blueprint lets Home Assistant show and control them together. It requires Home Assistant 2026.10 or later. [Blueprint setup](https://github.com/kristian/ViLocal/blob/v3.8.0/README.md#thermostat-groups-in-home-assistant)
 
@@ -188,9 +188,9 @@ This action writes a heating setpoint of 22 °C. Send a JSON payload in the attr
     retain: false
 ```
 
-ViLocal publishes successful reads and acknowledged write values to the attribute's MQTT state topic, `<mqtt.topic>/<device-id>/<cluster>/<attribute>`. Use an MQTT trigger on that topic if an automation needs to react to updates. For manufacturer-specific attributes, include the manufacturer code in the request payload. Details can be found in [ViLocal's MQTT attribute command documentation](https://github.com/kristian/ViLocal/blob/v3.7.0/README.md#read-and-write-zigbee-attributes-over-mqtt).
+ViLocal publishes successful reads and acknowledged write values to the attribute's MQTT state topic, `<mqtt.topic>/<device-id>/<cluster>/<attribute>`. Use an MQTT trigger on that topic if an automation needs to react to updates. For manufacturer-specific attributes, include the manufacturer code in the request payload. Details can be found in [ViLocal's MQTT attribute command documentation](https://github.com/kristian/ViLocal/blob/v3.10.1/README.md#read-and-write-zigbee-attributes-over-mqtt).
 
-For floor zones, append the two-digit hexadecimal endpoint to the controller's EUI with a hyphen. For example, endpoint 10 uses `AB-CD-EF-12-34-56-78-91-0A`. Again refer to the [ViLocal floor thermostat MQTT topics](https://github.com/kristian/ViLocal/blob/v3.7.0/README.md#floor-thermostat-mqtt-topics) for more details.
+For floor thermostat zones, use the zone ID from the ViCare app: the floor thermostat's EUI followed by the two-digit zone number, for example `AB-CD-EF-12-34-56-78-91-05` for zone 5. Again refer to the [ViLocal floor heating MQTT topics](https://github.com/kristian/ViLocal/blob/v3.10.1/README.md#floor-heating-mqtt-topics) for more details.
 
 ## Device Diagnostics
 

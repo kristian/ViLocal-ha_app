@@ -66,16 +66,16 @@ configuration:
       climate_sensor_serial_no:
         name: Climate Sensor
         description: "Optional: Serial number of associated climate sensor for better temperature/humidity readings"
-  floor_thermostats:
-    name: Floor Thermostats
-    description: "Add one entry for each ViCare floor heating zone you want to see in Home Assistant."
+  floor_heating_zones:
+    name: Floor Thermostat Zones
+    description: "Add one entry for each ViCare floor thermostat zone you want to see in Home Assistant."
     fields:
       serial_no:
-        name: Controller Serial Number
-        description: "Serial number or EUI-64 of the floor heating controller. Use the same serial number for zones on the same controller."
-      endpoint:
-        name: Zigbee Endpoint
-        description: "Endpoint number of the zone on the controller (1–240)."
+        name: Thermostat Serial Number
+        description: "Serial number or EUI-64 of the floor thermostat. Use the same serial number for zones on the same thermostat."
+      zone:
+        name: Zone
+        description: "Zone number from 1 to 6. In the ViCare app, a zone ID is the thermostat's serial number followed by the zone number, e.g. AB-CD-EF-12-34-56-78-91-05 for zone 5."
       name:
         name: Name
         description: "Name of the zone in Home Assistant, such as Bathroom Floor Heating."
@@ -113,7 +113,7 @@ configuration:
         description: "Controls the language of default device and entity names only. Choose en for English (default) or de for German. This setting will be removed when ViLocal can use the Home Assistant instance language automatically."
       publish_unknown_devices:
         name: Publish Unknown Devices
-        description: "Automatically discover unlisted radiator thermostats and climate sensors. Add floor heating zones under Floor Thermostats."
+        description: "Automatically discover unlisted radiator thermostats and climate sensors."
       filter_pan_id:
         name: Filter PAN-ID
         description: "Optional filter for a specific ZigBee network / PAN (Personal Area Network) ID. Only packets from this network will be processed. Format: 4 hex characters (e.g., 1A2B). Leave empty for no filtering."
