@@ -113,7 +113,7 @@ configuration:
         description: "Legt nur die Sprache der Standardnamen von Geräten und Entitäten fest. Wähle en für Englisch (Standard) oder de für Deutsch. Diese Einstellung entfällt, sobald ViLocal automatisch die Sprache der Home-Assistant-Instanz übernehmen kann."
       publish_unknown_devices:
         name: Unbekannte Geräte veröffentlichen
-        description: "Erkennt Heizkörperthermostate und Klimasensoren automatisch, auch wenn sie hier fehlen."
+        description: "Erkennt Heizkörperthermostate, Fußbodenthermostat-Zonen und Klimasensoren automatisch, auch wenn sie hier fehlen."
       filter_pan_id:
         name: PAN-ID-Filter
         description: "Optionaler Filter für ein bestimmtes Zigbee-Netzwerk. ViLocal verarbeitet dann nur Pakete aus diesem Netzwerk. Gib die PAN-ID mit vier Hexadezimalzeichen ein (z. B. 1A2B). Ein leeres Feld deaktiviert den Filter."

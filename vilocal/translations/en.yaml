@@ -113,7 +113,7 @@ configuration:
         description: "Controls the language of default device and entity names only. Choose en for English (default) or de for German. This setting will be removed when ViLocal can use the Home Assistant instance language automatically."
       publish_unknown_devices:
         name: Publish Unknown Devices
-        description: "Automatically discover unlisted radiator thermostats and climate sensors."
+        description: "Automatically discover unlisted radiator thermostats, floor thermostat zones and climate sensors."
       filter_pan_id:
         name: Filter PAN-ID
         description: "Optional filter for a specific ZigBee network / PAN (Personal Area Network) ID. Only packets from this network will be processed. Format: 4 hex characters (e.g., 1A2B). Leave empty for no filtering."

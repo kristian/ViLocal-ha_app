@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.6.0] - 2026-12-05
+
+> [!NOTE]
+> **Floor Thermostats** are now set up under **Floor Thermostat Zones**, with the zone number from 1 to 6 as shown in the ViCare app. Your existing entries move there automatically when the app first starts after this update. If you saved the app configuration before that first start, add your zones again.
+>
+> **Publish Unknown Devices** now also finds floor thermostat zones, and the **External Window Open** switch shows the correct state after a restart.
+
+- Bump ViLocal to 3.10.1. [Upstream changes](https://github.com/kristian/ViLocal/compare/v3.9.1...v3.10.1)
+- Replace the `floor_thermostats` option and its `endpoint` with `floor_heating_zones` and `zone` (1-6). Migrate the stored options on the first start; zones already entered anew take precedence.
+- Discover unknown floor thermostat zones and their controller with `publish_unknown_devices`.
+- Read External Window Open once per thermostat after a start instead of polling it every 3 minutes.
+
 ## [2.5.1] - 2026-12-03
 
 > [!NOTE]

@@ -102,7 +102,7 @@ MQTT broker settings:
 
 #### B. Device List Settings (Optional, Recommended)
 
-You can enable **Publish Unknown Devices** in Advanced Settings to discover radiator thermostats and climate sensors automatically. Add them in the app configuration to give them friendly names in Home Assistant.
+You can enable **Publish Unknown Devices** in Advanced Settings to discover radiator thermostats, floor thermostat zones and climate sensors automatically. Add them in the app configuration to give them friendly names in Home Assistant. A floor thermostat can show up as a radiator thermostat until one of its zones reports. ViLocal then replaces it with the floor thermostat and its zones.
 
 For each device, enter the following.
 
@@ -156,7 +156,7 @@ To switch back to Ember Router, turn off **Active Sniffing**, keep **Enable Cont
 
 In shared router mode, Home Assistant shows a requested radiator setpoint right away because capture may miss the thermostat's report while paused. A later captured report can update the display.
 
-With **Enable Control** on, use a Home Assistant automation to turn a radiator's **External Window Open** switch on and off when a window contact sensor changes state. Once ViLocal has seen traffic from the thermostat, it checks the switch state about every three minutes. The **Window Open** sensor shows the state reported by the thermostat. [Example automation](https://github.com/kristian/ViLocal/blob/v3.9.1/README.md#external-window-open)
+With **Enable Control** on, use a Home Assistant automation to turn a radiator's **External Window Open** switch on and off when a window contact sensor changes state. Once ViLocal has seen traffic from the thermostat, it reads the switch state once, so the switch is correct after a restart. The **Window Open** sensor shows the state reported by the thermostat. [Example automation](https://github.com/kristian/ViLocal/blob/v3.10.1/README.md#external-window-open)
 
 Each floor thermostat zone shows its **Requested Output Level** and whether its output is active. Turn on **Enable Control** to request a level from 0 to 100%. In shared router mode, the active state may take until the floor thermostat's next report to update. Vitoconnect can replace the requested level, and ViCare still manages temperature targets and schedules. [ViLocal floor heating documentation](https://github.com/kristian/ViLocal/blob/v3.10.1/README.md#floor-heating)
 
