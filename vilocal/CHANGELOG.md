@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.6.1] - 2026-12-06
+
+> [!NOTE]
+> With **Active Sniffing** or a **shared router**, thermostats no longer show a setpoint of 21 °C after Home Assistant restarts. Until their actual setpoint is received, they show no setpoint and no setpoint control. Use the option to retain values across restarts, in order to keep the last known setpoint visible and controllable.
+
+- Bump ViLocal to 3.10.2. [Upstream changes](https://github.com/kristian/ViLocal/compare/v3.10.1...v3.10.2)
+
 ## [2.6.0] - 2026-12-05
 
 > [!NOTE]
