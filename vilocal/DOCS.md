@@ -135,7 +135,7 @@ Control lets you change a radiator thermostat's heating setpoint or a floor ther
 
 **Pair the adapter once**
 
-If you paired the adapter to find your network key, you can reuse that pairing. Otherwise, stop other processes using the adapter and pair it from a machine that can reach it, with Node.js, Ember Router 2.8.1 or later, and ZBTK installed. For Active Sniffing, pair with `-m UBISYS_TECHNOLOGIES_GMBH` as shown in the guide. If you already use Active Sniffing and need to re-pair, restore the saved tokens using the steps below first. [ViLocal pairing instructions](https://github.com/kristian/ViLocal/blob/v3.9.1/README.md#recommended-pair-your-adapter-as-a-router)
+If you paired the adapter to find your network key, you can reuse that pairing. Otherwise, stop other processes using the adapter and pair it from a machine that can reach it, with Node.js, Ember Router 2.8.1 or later, and ZBTK installed. For Active Sniffing, pair with `-m UBISYS_TECHNOLOGIES_GMBH` as shown in the guide. If you already use Active Sniffing and need to re-pair, restore the saved tokens using the steps below first. [ViLocal pairing instructions](https://github.com/kristian/ViLocal/blob/v3.10.3/README.md#pair-your-adapter-as-a-router)
 
 In Ember Router control modes, the app passes `--answer-coordinator-requests` and defaults the manufacturer code to `UBISYS_TECHNOLOGIES_GMBH`. If your adapter was paired with a different manufacturer code, set it with `-m` in **Additional Control CLI Arguments**.
 
@@ -147,7 +147,7 @@ Turn on **Enable Control** under **Thermostat Control** and choose a setup.
 
 **Using Active Sniffing**
 
-On the first start, ViLocal backs up the paired capture adapter's tokens and keeps them up to date across app restarts. The app stores the token file, which includes the network key, in its private data under `/data/active-sniffing`. Allow time for ViLocal to see traffic from your devices before sending commands. The thermostat or its nearby router must be in direct radio range of the capture adapter. ViLocal reads values back after a write is delivered so Home Assistant can show the value the device is using. Active Sniffing is experimental. [Tested adapters](https://github.com/kristian/ViLocal/blob/v3.9.0/README.md#tested-devices)
+On the first start, ViLocal backs up the paired capture adapter's tokens and keeps them up to date across app restarts. The app stores the token file, which includes the network key, in its private data under `/data/active-sniffing`. Allow time for ViLocal to see traffic from your devices before sending commands. The thermostat or its nearby router must be in direct radio range of the capture adapter. ViLocal reads values back after a write is delivered so Home Assistant can show the value the device is using. Active Sniffing is experimental. [Tested adapters](https://github.com/kristian/ViLocal/blob/v3.10.3/README.md#tested-devices)
 
 > [!IMPORTANT]
 > **Before running `ember-router` yourself on this adapter, follow the restore steps below and then stop ViLocal.** During Active Sniffing, ViLocal updates the send counters in the saved token file. Starting the router before restoring those tokens can make ViCare reject its messages because the adapter still holds older counters.
@@ -222,7 +222,7 @@ A: Yes, optionally. Enable and set up thermostat control, see [Thermostat Contro
 A: Valve position is shown as **Unavailable** while ViLocal is learning the valve's range, during thermostat calibration, or when ViLocal is offline. You can try moving the valve manually to help ViLocal learn its range. See the [ViLocal valve position documentation](https://github.com/kristian/ViLocal/blob/v3.7.3/README.md#thermostat-valve-positions) for more details.
 
 **Q: What hardware do I need?**<br>
-A: A ZigBee capture adapter, such as the SMLIGHT SLZB-06M, Ubisys Wireshark stick, or Home Assistant Connect ZBT-1 (SkyConnect). [Tested adapters for capture and control](https://github.com/kristian/ViLocal/blob/v3.9.0/README.md#tested-devices)
+A: A ZigBee capture adapter, such as the SMLIGHT SLZB-06M, Ubisys Wireshark stick, or Home Assistant Connect ZBT-1 (SkyConnect). [Tested adapters for capture and control](https://github.com/kristian/ViLocal/blob/v3.10.3/README.md#tested-devices)
 
 **Q: How do I get the network key?**<br>
 A: See [ViLocal's network key setup instructions](https://github.com/kristian/ViLocal#2-find-the-channel-and-network-key-of-your-vicare-network).
