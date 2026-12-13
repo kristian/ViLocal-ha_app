@@ -188,7 +188,7 @@ This action writes a heating setpoint of 22 °C. Send a JSON payload in the attr
     retain: false
 ```
 
-ViLocal publishes successful reads and acknowledged write values to the attribute's MQTT state topic, `<mqtt.topic>/<device-id>/<cluster>/<attribute>`. Use an MQTT trigger on that topic if an automation needs to react to updates. For manufacturer-specific attributes, include the manufacturer code in the request payload. Details can be found in [ViLocal's MQTT attribute command documentation](https://github.com/kristian/ViLocal/blob/v3.10.1/README.md#read-and-write-zigbee-attributes-over-mqtt).
+ViLocal publishes successful reads and acknowledged write values to the attribute's MQTT state topic, `<mqtt.topic>/<device-id>/<cluster>/<attribute>`. Use an MQTT trigger on that topic if an automation needs to react to updates. For manufacturer-specific attributes, include the manufacturer code in the request payload. Details can be found in [ViLocal's MQTT attribute command documentation](https://github.com/kristian/ViLocal/blob/v3.11.0/README.md#read-and-write-zigbee-attributes-over-mqtt).
 
 For floor thermostat zones, use the zone ID from the ViCare app: the floor thermostat's EUI followed by the two-digit zone number, for example `AB-CD-EF-12-34-56-78-91-05` for zone 5. Again refer to the [ViLocal floor heating MQTT topics](https://github.com/kristian/ViLocal/blob/v3.10.1/README.md#floor-heating-mqtt-topics) for more details.
 
@@ -205,7 +205,7 @@ For floor thermostat zones, use the zone ID from the ViCare app: the floor therm
 
 You can enable **Firmware Version**, **Target Valve Position**, **Lifetime Motor Steps**, **Identification Mode**, **Installation Mode**, and **Child Lock** in Home Assistant. These entities are disabled by default when first discovered.
 
-ViLocal learns the valve's range during everyday heating and ViCare calibration sweeps. It adjusts the range as it sees new positions and reuses the previous range if calibration is inconclusive. ViLocal saves the range through the MQTT broker so it can restore it after a restart. Home Assistant shows **Unavailable** while ViLocal learns the range, while the thermostat calibrates, or when ViLocal is offline. See the [ViLocal valve position documentation](https://github.com/kristian/ViLocal/blob/v3.7.3/README.md#thermostat-valve-positions) for more details.
+ViLocal learns the valve's range during everyday heating and ViCare calibration sweeps. It adjusts the range as it sees new positions and reuses the previous range if calibration is inconclusive. ViLocal saves the range through the MQTT broker so it can restore it after a restart. Home Assistant shows **Unavailable** while ViLocal learns the range, while the thermostat calibrates, or when ViLocal is offline. See the [ViLocal valve position documentation](https://github.com/kristian/ViLocal/blob/v3.11.0/README.md#thermostat-valve-positions) for more details.
 
 ## FAQ
 
@@ -219,7 +219,7 @@ A: ViLocal listens passively by default. Enable Control allows the app to send t
 A: Yes, optionally. Enable and set up thermostat control, see [Thermostat Control](#d-thermostat-control-optional).
 
 **Q: Why do my thermostat valves show as unavailable?**<br>
-A: Valve position is shown as **Unavailable** while ViLocal is learning the valve's range, during thermostat calibration, or when ViLocal is offline. You can try moving the valve manually to help ViLocal learn its range. See the [ViLocal valve position documentation](https://github.com/kristian/ViLocal/blob/v3.7.3/README.md#thermostat-valve-positions) for more details.
+A: Valve position is shown as **Unavailable** while ViLocal is learning the valve's range, during thermostat calibration, or when ViLocal is offline. You can try moving the valve manually to help ViLocal learn its range. See the [ViLocal valve position documentation](https://github.com/kristian/ViLocal/blob/v3.11.0/README.md#thermostat-valve-positions) for more details.
 
 **Q: What hardware do I need?**<br>
 A: A ZigBee capture adapter, such as the SMLIGHT SLZB-06M, Ubisys Wireshark stick, or Home Assistant Connect ZBT-1 (SkyConnect). [Tested adapters for capture and control](https://github.com/kristian/ViLocal/blob/v3.10.3/README.md#tested-devices)

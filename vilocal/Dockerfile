@@ -29,7 +29,7 @@ RUN apk add --no-cache --virtual .whsniff-build-deps \
 RUN cd /tmp && \
     git clone https://github.com/kristian/ViLocal.git && \
     cd ViLocal && \
-    git checkout refs/tags/v3.10.3 && \
+    git checkout refs/tags/v3.11.0 && \
     corepack yarn install --immutable && \
     mv /tmp/ViLocal /app
 
